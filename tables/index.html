@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Upcoming Tables — The Golden Chai Club</title>
+  <meta name="description" content="Upcoming Golden Chai Club tables: dates, times and booking links. Spaces are limited, so grab your seat.">
+  <meta property="og:title" content="Upcoming Tables — The Golden Chai Club">
+  <meta property="og:description" content="Dates, times and booking links for our upcoming tables. Limited spaces.">
+  <meta property="og:image" content="../golden-chai-club/images/group-zoom.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../golden-chai-club/style.css">
+  <style>
+    .top{padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,60px)}
+    .top .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+    @media(max-width:860px){.top .wrap{grid-template-columns:1fr}}
+    .top .lede{max-width:440px;color:#3d3833}
+
+    .tables{display:grid;gap:26px;padding-bottom:clamp(60px,8vw,100px)}
+    .ticket{display:grid;grid-template-columns:260px 1fr;background:var(--paper);border:1px solid var(--black);box-shadow:8px 8px 0 var(--black);transition:transform .25s,box-shadow .25s;position:relative}
+    .ticket:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--burgundy)}
+    .ticket .pic{position:relative;overflow:hidden;border-right:1px dashed var(--black);background:var(--black)}
+    .ticket .pic img{width:100%;height:100%;object-fit:cover;min-height:220px;filter:saturate(.9)}
+    .ticket .pic .emoji{position:absolute;left:14px;top:14px;width:52px;height:52px;display:grid;place-items:center;font-size:26px;background:var(--paper);border:1px solid var(--black);border-radius:50%}
+    .ticket .body{padding:26px clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+    .when{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 13px/1 var(--mono);color:var(--burgundy);text-transform:uppercase;letter-spacing:.05em}
+    .when span::before{content:"▸ ";opacity:.6}
+    .ticket h2{margin:0;font:400 clamp(26px,3.2vw,36px)/1.15 var(--mono);letter-spacing:-.02em;color:var(--black)}
+    .ticket h2 .cap{font:500 1.9em/0 var(--serif);color:var(--burgundy);vertical-align:-.12em;margin-right:.03em}
+    .ticket p{margin:0;color:var(--muted);font-size:15px;max-width:520px}
+    .ticket .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+    .seats{font:400 12px/1 var(--mono);color:var(--muted)}
+    .seats::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c42b48;margin-right:8px;animation:blink 1.4s steps(1) infinite}
+    .next-badge{position:absolute;z-index:3;right:-1px;top:-14px;background:var(--burgundy);color:var(--paper);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:7px 10px}
+
+    .ticket.feature{background:var(--burgundy);color:#f1e6e0;border-color:var(--burgundy);box-shadow:8px 8px 0 var(--black)}
+    .ticket.feature:hover{box-shadow:11px 11px 0 var(--black)}
+    .ticket.feature .pic{border-right-color:rgba(241,230,224,.6)}
+    .ticket.feature h2{color:var(--paper)}
+    .ticket.feature h2 .cap{color:#f0bcc5}
+    .ticket.feature .when{color:#f0bcc5}
+    .ticket.feature p,.ticket.feature .seats{color:#e6cfd3}
+    .ticket.feature .btn{background:var(--paper);color:var(--black);border-color:var(--paper)}
+    .ticket.feature .btn:hover{background:var(--black);color:var(--paper);border-color:var(--black);box-shadow:4px 4px 0 var(--paper)}
+    .ticket.feature .next-badge{background:var(--black)}
+    @media(max-width:700px){
+      .ticket{grid-template-columns:1fr}
+      .ticket .pic{border-right:0;border-bottom:1px dashed var(--black);aspect-ratio:16/9}
+      .ticket .pic img{min-height:0}
+    }
+    .empty{display:none;padding:40px;border:1px dashed var(--black);text-align:center;font-family:var(--mono)}
+    .foot-note{border-top:1px solid var(--line);padding:30px 0 50px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font:400 13px/1.6 var(--mono);color:var(--muted)}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="../golden-chai-club/"><b>G</b>golden_chai_club</a>
+    <div class="navlinks" style="display:flex;position:static;flex-direction:row;padding:0;border:0;background:none">
+      <a class="btn" href="https://www.instagram.com/thegoldenchaiclub/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--black);margin:0">@thegoldenchaiclub</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="top">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="tag">upcoming tables</span>
+        <h1 class="type xl">Grab your seat</h1>
+        <p class="lede">Our next gatherings, all in one place. Spaces are intentionally small, so book early. ✨</p>
+      </div>
+      <div class="collage reveal" style="--ar:1/.72">
+        <figure class="frame" style="--x:0%;--y:8%;--w:52%;--ia:4/3;--r:-3deg;--z:2"><div class="bar"><i></i><i></i><i></i><span>the_tables.jpg</span></div><img src="../golden-chai-club/images/panel.jpg" alt="A Golden Chai Club table in progress"></figure>
+        <figure class="frame" style="--x:42%;--y:0%;--w:34%;--ia:3/4;--r:4deg;--z:3"><div class="bar"><i></i><i></i><i></i><span>laughter.jpg</span></div><img src="../golden-chai-club/images/smile.jpg" alt="A member laughing at a table"></figure>
+        <figure class="frame" style="--x:70%;--y:20%;--w:30%;--ia:3/4;--r:-5deg;--z:4"><div class="bar"><i></i><i></i><i></i><span>beach_crew.jpg</span></div><img src="../golden-chai-club/images/beach-group.jpg" alt="Members on a beach walk"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tables" id="tables"></div>
+      <p class="empty" id="empty">&gt; new tables are brewing — follow @thegoldenchaiclub to hear first.</p>
+      <div class="foot-note">
+        <span>Questions? <a href="mailto:getgutsmart@gmail.com">getgutsmart@gmail.com</a></span>
+        <span><a href="../golden-chai-club/">About the Golden Chai Club →</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   EDIT YOUR EVENTS HERE
+   - date: YYYY-MM-DD (events disappear automatically after this day)
+   - Leave date empty ("") if the date isn't confirmed yet
+   - image: any photo in golden-chai-club/images/
+   - feature: true makes the card burgundy and highlighted
+   ============================================================ */
+const TABLES = [
+  {
+    emoji: "🎁", title: "The Unwrapping Table",
+    date: "2026-12-01", day: "Tuesday 1 December", time: "11:30 AM",
+    blurb: "An end-of-year table to unwrap what this year gave us — and what we're ready to receive next.",
+    link: "https://luma.com/vwv3gvn3", button: "Grab a seat",
+    image: "group-zoom.jpg", seats: "limited seats"
+  },
+  {
+    emoji: "🖋️", title: "Modern Calligraphy",
+    date: "2026-12-09", day: "Wednesday 9 December", time: "11:30 AM",
+    blurb: "A hands-on, mindful morning learning modern calligraphy. No experience needed.",
+    link: "https://luma.com/r7ai2r2k", button: "Grab a seat",
+    image: "bingo-zoom.jpg", seats: "limited seats"
+  },
+  {
+    emoji: "☕", title: "Metabolic Social 2.0",
+    date: "2026-12-10", day: "Thursday 10 December", time: "11:00 AM",
+    blurb: "Real talk on energy, hormones and nourishment — over coffee, with women who get it.",
+    link: "https://luma.com/058l92d1", button: "Grab a seat",
+    image: "coffee-zoom.jpg", seats: "limited seats"
+  },
+  {
+    emoji: "✨", title: "The Founders Table with Melissa Phair",
+    date: "", day: "Date announced soon", time: "Time to be confirmed",
+    blurb: "An intimate table for founders with Melissa Phair. Just 15 spots — apply to be considered.",
+    link: "https://form.jotform.com/263311461264046", button: "Apply for a spot",
+    image: "conversation.jpg", seats: "only 15 spots", feature: true
+  }
+];
+
+(() => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today = new Date(); today.setHours(0,0,0,0);
+  const upcoming = TABLES.filter(t => !t.date || new Date(t.date + 'T23:59:59') >= today);
+  const list = document.getElementById('tables');
+  let firstDated = true;
+  list.innerHTML = upcoming.map(t => {
+    const next = t.date && firstDated ? (firstDated = false, '<span class="next-badge">next up</span>') : '';
+    return `<article class="ticket reveal${t.feature ? ' feature' : ''}">
+      ${next}
+      <div class="pic"><img src="../golden-chai-club/images/${esc(t.image)}" alt="" loading="lazy"><span class="emoji" aria-hidden="true">${t.emoji}</span></div>
+      <div class="body">
+        <div class="when"><span>${esc(t.day)}</span><span>${esc(t.time)}</span></div>
+        <h2><span class="cap">${esc(t.title[0])}</span>${esc(t.title.slice(1))}</h2>
+        <p>${esc(t.blurb)}</p>
+        <div class="row"><span class="seats">${esc(t.seats)}</span>
+          <a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.button)} →</a></div>
+      </div>
+    </article>`;
+  }).join('');
+  if (!upcoming.length) document.getElementById('empty').style.display = 'block';
+})();
+</script>
+<script src="../golden-chai-club/site.js"></script>
+</body>
+</html>
