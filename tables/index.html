@@ -55,6 +55,9 @@
       .ticket .pic{border-right:0;border-bottom:1px dashed var(--black);aspect-ratio:16/9}
       .ticket .pic img{min-height:0}
     }
+    .been{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center;padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,100px)}
+    .been p{color:#3d3833;max-width:440px}
+    @media(max-width:860px){.been{grid-template-columns:1fr}}
     .empty{display:none;padding:40px;border:1px dashed var(--black);text-align:center;font-family:var(--mono)}
     .foot-note{border-top:1px solid var(--line);padding:30px 0 50px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font:400 13px/1.6 var(--mono);color:var(--muted)}
   </style>
@@ -89,6 +92,19 @@
     <div class="wrap">
       <div class="tables" id="tables"></div>
       <p class="empty" id="empty">&gt; new tables are brewing — follow @thegoldenchaiclub to hear first.</p>
+      <div class="been">
+        <div class="reveal">
+          <span class="tag">where we've been</span>
+          <h2 class="type">Wellness at every table</h2>
+          <p>Beyond conversation, our community has gathered for guided meditation, breathwork, mindful movement and sunrise beach walks — because growth happens in the body, too.</p>
+          <div class="chips"><span>Meditation</span><span>Breathwork</span><span>Mindful movement</span><span>Beach walks</span></div>
+        </div>
+        <div class="collage reveal" data-m style="--ar:1/1.05;--mar:1/1.1">
+          <figure class="frame" style="--x:22%;--y:0%;--w:60%;--ia:3/4;--r:2deg;--z:3;--mx:20%;--mw:62%"><div class="bar"><i></i><i></i><i></i><span>meditation.jpg</span></div><img src="../golden-chai-club/images/meditation.jpg" alt="Members meditating on mats in a softly lit studio" loading="lazy"></figure>
+          <figure class="frame" style="--x:0%;--y:52%;--w:36%;--ia:3/4;--r:-5deg;--z:4"><div class="bar"><i></i><i></i><i></i><span>breathwork.jpg</span></div><img src="../golden-chai-club/images/breathwork-room.jpg" alt="Members in eye masks and headphones during a breathwork session" loading="lazy"></figure>
+          <figure class="frame" style="--x:66%;--y:56%;--w:34%;--ia:3/4;--r:6deg;--z:5"><div class="bar"><i></i><i></i><i></i><span>beach_walk.jpg</span></div><img src="../golden-chai-club/images/beach-selfie.jpg" alt="Members smiling on a beach walk" loading="lazy"></figure>
+        </div>
+      </div>
       <div class="foot-note">
         <span>Questions? <a href="mailto:getgutsmart@gmail.com">getgutsmart@gmail.com</a></span>
         <span><a href="../golden-chai-club/">About the Golden Chai Club →</a></span>
