@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../golden-chai-club/style.css">
   <style>
-    body{background:var(--paper);background-image:none}
+    body{background:var(--paper);background-image:none;overflow-x:hidden}
     body::before{display:none}
     header{background:rgba(245,239,229,.9)}
 
@@ -79,6 +79,20 @@
       .reel{grid-template-columns:repeat(3,1fr);gap:8px}
       .reel img{border-radius:12px}
     }
+    /* scrapbook: photos pop in and out */
+    .scrap{position:relative;height:360px;margin-top:6px}
+    .pol{position:absolute;left:var(--x);top:var(--y);width:var(--w,150px);margin:0;background:#fff;padding:7px 7px 26px;border-radius:3px;
+      box-shadow:0 10px 24px -8px rgba(40,20,20,.35);transform:rotate(var(--r)) scale(1);opacity:1;
+      transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .45s ease;animation:bob var(--bob,5s) ease-in-out infinite;animation-delay:var(--d,0s);z-index:var(--z,1)}
+    .pol img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+    .pol::before{content:"";position:absolute;left:50%;top:-10px;width:56px;height:20px;transform:translateX(-50%) rotate(var(--tr,-4deg));background:rgba(222,203,170,.75);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+    .pol.out{opacity:0;transform:rotate(calc(var(--r) * -3)) scale(.4)}
+    .pol:hover{z-index:20;transform:rotate(0deg) scale(1.12)}
+    @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+    .sticker{position:absolute;left:var(--x);top:var(--y);font-size:var(--s,28px);z-index:15;pointer-events:none;animation:wiggle var(--t,3s) ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+    @keyframes wiggle{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.15)}}
+    @media(max-width:760px){.scrap{height:430px}}
+    @media(prefers-reduced-motion:reduce){.pol,.sticker{animation:none}}
     .empty{display:none;padding:40px;border-radius:22px;background:#fff;text-align:center;font-family:var(--mono)}
     .foot-note{border-top:1px solid var(--line);padding:26px 0 44px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:400 13px/1.6 var(--mono);color:var(--muted)}
   </style>
@@ -206,6 +220,59 @@ const TABLES = [
   }).join('');
   if (!upcoming.length) document.getElementById('empty').style.display = 'block';
 })();
+
+// Scrapbook: scatter past-table photos and swap them in and out
+(() => {
+  const box = document.querySelector('.reel');
+  if (!box) return;
+  const pics = [...box.querySelectorAll('img')].map(i => ({ src: i.getAttribute('src'), alt: i.alt }));
+  pics.forEach(p => { const im = new Image(); im.src = p.src; });
+  const phone = matchMedia('(max-width:760px)').matches;
+  const slots = phone
+    ? [[0,2,-7],[52,0,6],[25,27,3],[0,52,5],[54,50,-6]]
+    : [[0,6,-7],[15,40,5],[31,2,-3],[46,36,8],[61,4,-6],[76,34,4],[85,2,-9]];
+  const stickers = phone
+    ? [['☕',44,24,30],['✨',88,44,26],['🌸',2,44,26],['💛',46,86,24]]
+    : [['☕',12,2,34],['✨',43,0,28],['🌸',58,74,30],['💛',27,78,26],['🫖',86,78,32],['⭐',72,0,24]];
+  box.className = 'scrap';
+  box.innerHTML = '';
+  const w = phone ? '44%' : '150px';
+  const shown = [];
+  const figs = slots.map(([x, y, r], i) => {
+    const f = document.createElement('figure');
+    f.className = 'pol';
+    f.style.cssText = `--x:${x}%;--y:${y}%;--r:${r}deg;--w:${w};--z:${i % 3 + 1};--d:${(i * .7).toFixed(1)}s;--bob:${4 + (i % 3)}s;--tr:${i % 2 ? 5 : -5}deg`;
+    const p = pics[i % pics.length]; shown.push(i % pics.length);
+    f.innerHTML = `<img src="${p.src}" alt="${p.alt}">`;
+    box.appendChild(f);
+    return f;
+  });
+  stickers.forEach(([e, x, y, sz], i) => {
+    const s = document.createElement('span');
+    s.className = 'sticker'; s.setAttribute('aria-hidden', 'true'); s.textContent = e;
+    s.style.cssText = `--x:${x}%;--y:${y}%;--s:${sz}px;--t:${2.5 + i * .4}s`;
+    box.appendChild(s);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || pics.length <= figs.length) return;
+  let last = -1;
+  setInterval(() => {
+    if (document.hidden) return;
+    let slot; do { slot = Math.floor(Math.random() * figs.length); } while (slot === last && figs.length > 1);
+    last = slot;
+    const hidden = pics.map((_, k) => k).filter(k => !shown.includes(k));
+    const k = hidden[Math.floor(Math.random() * hidden.length)];
+    const f = figs[slot];
+    f.classList.add('out');
+    setTimeout(() => {
+      const img = f.querySelector('img');
+      img.src = pics[k].src; img.alt = pics[k].alt;
+      shown[slot] = k;
+      f.style.setProperty('--r', `${Math.round(Math.random() * 18 - 9)}deg`);
+      f.classList.remove('out');
+    }, 480);
+  }, 1700);
+})();
+
 </script>
 <script src="../golden-chai-club/site.js"></script>
 </body>
