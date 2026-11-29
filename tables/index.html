@@ -4,121 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Upcoming Tables — The Golden Chai Club</title>
-  <meta name="description" content="Upcoming Golden Chai Club tables: dates, times and booking links. Spaces are limited, so grab your seat.">
+  <meta name="description" content="Upcoming Golden Chai Club tables: dates, times and booking links. Limited seats.">
   <meta property="og:title" content="Upcoming Tables — The Golden Chai Club">
-  <meta property="og:description" content="Dates, times and booking links for our upcoming tables. Limited spaces.">
-  <meta property="og:image" content="../golden-chai-club/images/group-zoom.jpg">
+  <meta property="og:description" content="Dates, times and booking links for our upcoming tables. Limited seats.">
+  <meta property="og:image" content="../golden-chai-club/images/beach-reset.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../golden-chai-club/style.css">
   <style>
-    .top{padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,60px)}
-    .top .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
-    @media(max-width:860px){.top .wrap{grid-template-columns:1fr}}
-    .top .lede{max-width:440px;color:#3d3833}
+    body{background:var(--paper);background-image:none}
+    body::before{display:none}
+    header{background:rgba(245,239,229,.9)}
 
-    .tables{display:grid;gap:26px;padding-bottom:clamp(60px,8vw,100px)}
-    .ticket{display:grid;grid-template-columns:260px 1fr;background:var(--paper);border:1px solid var(--black);box-shadow:8px 8px 0 var(--black);transition:transform .25s,box-shadow .25s;position:relative}
-    .ticket:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--burgundy)}
-    .ticket .pic{position:relative;overflow:hidden;border-right:1px dashed var(--black);background:var(--black)}
-    .ticket .pic img{width:100%;height:100%;object-fit:cover;min-height:220px;filter:saturate(.9)}
-    .ticket .pic .emoji{position:absolute;left:14px;top:14px;width:52px;height:52px;display:grid;place-items:center;font-size:26px;background:var(--paper);border:1px solid var(--black);border-radius:50%}
-    .ticket .body{padding:26px clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px}
-    .when{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 13px/1 var(--mono);color:var(--burgundy);text-transform:uppercase;letter-spacing:.05em}
-    .when span::before{content:"▸ ";opacity:.6}
-    .ticket h2{margin:0;font:400 clamp(26px,3.2vw,36px)/1.15 var(--mono);letter-spacing:-.02em;color:var(--black)}
-    .ticket h2 .cap{font:500 1.9em/0 var(--serif);color:var(--burgundy);vertical-align:-.12em;margin-right:.03em}
-    .ticket p{margin:0;color:var(--muted);font-size:15px;max-width:520px}
-    .ticket .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-    .seats{font:400 12px/1 var(--mono);color:var(--muted)}
-    .seats::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c42b48;margin-right:8px;animation:blink 1.4s steps(1) infinite}
-    .next-badge{position:absolute;z-index:3;right:-1px;top:-14px;background:var(--burgundy);color:var(--paper);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:7px 10px}
+    .intro{padding:clamp(34px,5vw,64px) 0 clamp(24px,3vw,36px);text-align:center}
+    .intro .type{margin:12px 0 10px}
+    .intro .lede{margin:0 auto;max-width:420px;color:var(--muted)}
+    .stack{display:flex;justify-content:center;margin:22px 0 0}
+    .stack img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid var(--paper);margin-left:-14px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+    .stack img:first-child{margin-left:0}
 
-    .seats.full::before{animation:none;background:var(--muted)}
-    .btn.sold{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:default}
-    .btn.sold:hover{transform:none;box-shadow:none;background:transparent;color:var(--muted);border-color:var(--muted)}
-    .ticket.is-full .pic img{filter:grayscale(.6) saturate(.7)}
-    .ticket.is-full .pic::after{content:"FULLY BOOKED";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:8px 14px;border:2px solid var(--paper);color:var(--paper);background:rgba(91,15,30,.85);font:500 14px/1 var(--mono);letter-spacing:.12em;white-space:nowrap}
-    .ticket.feature{background:var(--burgundy);color:#f1e6e0;border-color:var(--burgundy);box-shadow:8px 8px 0 var(--black)}
-    .ticket.feature:hover{box-shadow:11px 11px 0 var(--black)}
-    .ticket.feature .pic{border-right-color:rgba(241,230,224,.6)}
-    .ticket.feature h2{color:var(--paper)}
-    .ticket.feature h2 .cap{color:#f0bcc5}
-    .ticket.feature .when{color:#f0bcc5}
-    .ticket.feature p,.ticket.feature .seats{color:#e6cfd3}
-    .ticket.feature .btn{background:var(--paper);color:var(--black);border-color:var(--paper)}
-    .ticket.feature .btn:hover{background:var(--black);color:var(--paper);border-color:var(--black);box-shadow:4px 4px 0 var(--paper)}
-    .ticket.feature .next-badge{background:var(--black)}
-    @media(max-width:700px){
-      .ticket{grid-template-columns:1fr}
-      .ticket .pic{border-right:0;border-bottom:1px dashed var(--black);aspect-ratio:16/9}
-      .ticket .pic img{min-height:0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,28px);padding-bottom:clamp(50px,7vw,80px)}
+    .card{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(59,20,28,.35);transition:transform .3s,box-shadow .3s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 50px -24px rgba(59,20,28,.45)}
+    .photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+    .photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+    .card:hover .photo img{transform:scale(1.04)}
+    .photo::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(18,17,16,.35));pointer-events:none}
+    .datechip{position:absolute;left:16px;top:16px;z-index:2;background:rgba(245,239,229,.95);backdrop-filter:blur(6px);border-radius:14px;padding:10px 12px 9px;text-align:center;min-width:62px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+    .datechip b{display:block;font:500 28px/1 var(--serif);color:var(--burgundy)}
+    .datechip span{display:block;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:5px}
+    .emo{position:absolute;right:16px;top:16px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(245,239,229,.95);font-size:20px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+    .pill{position:absolute;left:16px;bottom:14px;z-index:2;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(18,17,16,.55);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px}
+    .pill.next{background:var(--burgundy)}
+    .info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .info h2{margin:0;font:500 clamp(21px,2.2vw,25px)/1.2 var(--sans);color:var(--black);letter-spacing:-.01em}
+    .info h2 .cap{font:500 1.25em/1 var(--serif);font-style:italic;color:var(--burgundy)}
+    .meta-line{font:400 13px/1.5 var(--mono);color:var(--muted)}
+    .meta-line .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c42b48;margin:0 7px 1px 0;animation:blink 1.4s steps(1) infinite}
+    .book{margin-top:auto;padding-top:10px}
+    .book .btn{width:100%;justify-content:center;border-radius:999px;padding:16px 20px;font-size:13px}
+    .book .btn:hover{transform:none;box-shadow:none}
+    .book .sold{display:block;text-align:center;padding:15px;border-radius:999px;border:1px dashed #b9ada0;font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .card.full .photo img{filter:grayscale(.55) brightness(.9)}
+    .card.full .meta-line .dot{animation:none;background:#b9ada0}
+
+    .card.feature{grid-column:1/-1;flex-direction:row;background:var(--burgundy);color:#f1e6e0}
+    .card.feature .photo{flex:0 0 46%;aspect-ratio:auto;min-height:340px}
+    .card.feature .photo img{position:absolute;inset:0}
+    .card.feature .info{padding:clamp(24px,4vw,46px);justify-content:center;gap:12px}
+    .card.feature .kicker{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f0bcc5}
+    .card.feature h2{color:var(--paper);font-size:clamp(24px,3vw,34px)}
+    .card.feature h2 .cap{color:#f0bcc5}
+    .card.feature .meta-line{color:#e6cfd3}
+    .card.feature .book{margin-top:14px;max-width:320px}
+    .card.feature .btn{background:var(--paper);color:var(--black);border-color:var(--paper)}
+    .card.feature .btn:hover{background:#fff}
+
+    @media(max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .card.feature .photo img{position:static}
+      .card.feature{flex-direction:column}
+      .card.feature .photo{flex:none;aspect-ratio:4/3;min-height:0}
+      .card.feature .book{max-width:none}
     }
-    .been{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center;padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,100px)}
-    .been p{color:#3d3833;max-width:440px}
-    @media(max-width:860px){.been{grid-template-columns:1fr}}
-    .empty{display:none;padding:40px;border:1px dashed var(--black);text-align:center;font-family:var(--mono)}
-    .foot-note{border-top:1px solid var(--line);padding:30px 0 50px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font:400 13px/1.6 var(--mono);color:var(--muted)}
-    /* compact one-pager */
-    .top{padding:clamp(36px,5vw,64px) 0 clamp(26px,3vw,36px)}
-    .top .wrap{display:block}
-    .top .type{margin-bottom:10px}
-    .tables{gap:20px;padding-bottom:clamp(40px,6vw,70px)}
-    .ticket{grid-template-columns:150px 1fr auto;align-items:stretch}
-    .ticket .pic img{min-height:150px}
-    .ticket .pic .emoji{width:40px;height:40px;font-size:20px;left:10px;top:10px}
-    .ticket .body{padding:22px clamp(18px,3vw,30px);gap:10px;justify-content:center}
-    .ticket h2{font-size:clamp(22px,2.6vw,30px)}
-    .ticket .cta{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;padding:22px clamp(18px,3vw,30px) 22px 0}
-    .ticket .cta .btn{padding:16px 22px;font-size:13px;white-space:nowrap}
-    @media(max-width:700px){
-      .ticket{grid-template-columns:1fr}
-      .ticket .pic{aspect-ratio:16/8}
-      .ticket .body{padding-bottom:6px}
-      .ticket .cta{align-items:stretch;padding:8px 20px 22px}
-      .ticket .cta .btn{justify-content:center}
+
+    .been{padding:0 0 clamp(40px,6vw,70px)}
+    .been-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .been-head p{margin:0;font:400 13px/1.5 var(--mono);color:var(--muted)}
+    .reel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .reel img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+    @media(max-width:760px){
+      .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+      .reel::-webkit-scrollbar{display:none}
+      .reel img{flex:0 0 62%;scroll-snap-align:start}
     }
-    .been{display:block;padding:10px 0 clamp(40px,6vw,70px)}
-    .been-line{font:400 14px/1.5 var(--mono);color:var(--muted);margin:10px 0 18px}
-    .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--black)}
-    @media(max-width:700px){.strip{grid-template-columns:repeat(2,1fr)}}
+    .empty{display:none;padding:40px;border-radius:22px;background:#fff;text-align:center;font-family:var(--mono)}
+    .foot-note{border-top:1px solid var(--line);padding:26px 0 44px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:400 13px/1.6 var(--mono);color:var(--muted)}
   </style>
 </head>
 <body>
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="logo" href="../golden-chai-club/"><b>G</b>golden_chai_club</a>
-    <div class="navlinks" style="display:flex;position:static;flex-direction:row;padding:0;border:0;background:none">
-      <a class="btn" href="https://www.instagram.com/thegoldenchaiclub/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--black);margin:0">@thegoldenchaiclub</a>
-    </div>
+    <a class="btn" href="https://www.instagram.com/thegoldenchaiclub/" target="_blank" rel="noopener" style="padding:11px 14px">@thegoldenchaiclub</a>
   </nav>
 </header>
 
 <main>
-  <section class="top">
+  <section class="intro">
     <div class="wrap">
       <span class="tag">upcoming tables</span>
       <h1 class="type xl">Grab your seat</h1>
-      <p class="lede">Limited seats. Tap a button to book.</p>
+      <p class="lede">Small tables, big conversations. Seats are limited — tap to book.</p>
+      <div class="stack" aria-hidden="true">
+        <img src="../golden-chai-club/images/smile.jpg" alt="">
+        <img src="../golden-chai-club/images/group-zoom.jpg" alt="">
+        <img src="../golden-chai-club/images/coffee.jpg" alt="">
+        <img src="../golden-chai-club/images/beach-group.jpg" alt="">
+        <img src="../golden-chai-club/images/listening.jpg" alt="">
+      </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding:0">
     <div class="wrap">
-      <div class="tables" id="tables"></div>
-      <p class="empty" id="empty">&gt; new tables are brewing — follow @thegoldenchaiclub to hear first.</p>
+      <div class="grid" id="tables"></div>
+      <p class="empty" id="empty">New tables are brewing — follow @thegoldenchaiclub to hear first.</p>
+
       <div class="been reveal">
-        <span class="tag">where we've been</span>
-        <p class="been-line">Meditation · breathwork · beach walks · real conversations</p>
-        <div class="strip">
+        <div class="been-head"><span class="tag">where we've been</span><p>meditation · breathwork · beach walks · real conversations</p></div>
+        <div class="reel">
           <img src="../golden-chai-club/images/meditation.jpg" alt="Members meditating in a softly lit studio" loading="lazy">
           <img src="../golden-chai-club/images/breathwork-room.jpg" alt="A breathwork session" loading="lazy">
           <img src="../golden-chai-club/images/beach-selfie.jpg" alt="Members on a beach walk" loading="lazy">
           <img src="../golden-chai-club/images/panel.jpg" alt="A Golden Chai Club table" loading="lazy">
         </div>
       </div>
+
       <div class="foot-note">
         <span>Questions? <a href="mailto:getgutsmart@gmail.com">getgutsmart@gmail.com</a></span>
         <span><a href="../golden-chai-club/">About the Golden Chai Club →</a></span>
@@ -131,11 +134,10 @@
 /* ============================================================
    EDIT YOUR EVENTS HERE
    - date: YYYY-MM-DD (events disappear automatically after this day)
-   - Leave date empty ("") if the date isn't confirmed yet
    - image: any photo in golden-chai-club/images/
-   - feature: true makes the card burgundy and highlighted
-   - full: true marks the table as fully booked (button switches off)
    - focus: which part of the photo to show, e.g. "center 20%"
+   - feature: true makes a wide burgundy card
+   - full: true marks the table as fully booked (button switches off)
    ============================================================ */
 const TABLES = [
   {
@@ -169,25 +171,31 @@ const TABLES = [
     image: "melissa-phair.jpg", alt: "Melissa Phair", focus: "center 20%", seats: "by application only · 15 spots", feature: true
   }
 ];
-
 (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const today = new Date(); today.setHours(0,0,0,0);
   const upcoming = TABLES.filter(t => !t.date || new Date(t.date + 'T23:59:59') >= today);
-  const list = document.getElementById('tables');
-  let firstDated = true;
-  list.innerHTML = upcoming.map(t => {
-    const next = t.date && firstDated ? (firstDated = false, '<span class="next-badge">next up</span>') : '';
-    return `<article class="ticket reveal${t.feature ? ' feature' : ''}${t.full ? ' is-full' : ''}">
-      ${next}
-      <div class="pic"><img src="../golden-chai-club/images/${esc(t.image)}" alt="${esc(t.alt || "")}" loading="lazy"${t.focus ? ` style="object-position:${esc(t.focus)}"` : ''}><span class="emoji" aria-hidden="true">${t.emoji}</span></div>
-      <div class="body">
-        <div class="when"><span>${esc(t.day)}</span><span>${esc(t.time)}</span></div>
-        <h2><span class="cap">${esc(t.title[0])}</span>${esc(t.title.slice(1))}</h2>
-        <span class="seats${t.full ? ' full' : ''}">${esc(t.seats)}</span>
+  let nextDone = false;
+  document.getElementById('tables').innerHTML = upcoming.map(t => {
+    const d = t.date ? new Date(t.date + 'T12:00:00') : null;
+    const chip = d ? `<div class="datechip"><b>${d.getDate()}</b><span>${d.toLocaleString('en-GB',{month:'short'})} · ${d.toLocaleString('en-GB',{weekday:'short'})}</span></div>` : '';
+    let pill = '';
+    if (t.full) pill = '<span class="pill">fully booked</span>';
+    else if (!nextDone && !t.feature) { pill = '<span class="pill next">next up</span>'; nextDone = true; }
+    const cta = t.full
+      ? '<span class="sold">Fully booked</span>'
+      : `<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="${esc(t.button)}: ${esc(t.title)}">${esc(t.button)} →</a>`;
+    return `<article class="card reveal${t.feature ? ' feature' : ''}${t.full ? ' full' : ''}">
+      <div class="photo">
+        <img src="../golden-chai-club/images/${esc(t.image)}" alt="${esc(t.alt || '')}" loading="lazy"${t.focus ? ` style="object-position:${esc(t.focus)}"` : ''}>
+        ${chip}<span class="emo" aria-hidden="true">${t.emoji}</span>${pill}
       </div>
-      <div class="cta">
-        ${t.full ? '<span class="btn sold" aria-disabled="true">Fully booked</span>' : `<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="${esc(t.button)}: ${esc(t.title)}">${esc(t.button)} →</a>`}
+      <div class="info">
+        ${t.feature ? '<span class="kicker">✦ featured table</span>' : ''}
+        <h2><span class="cap">${esc(t.title[0])}</span>${esc(t.title.slice(1))}</h2>
+        <div class="meta-line">${esc(t.day)} · ${esc(t.time)}</div>
+        ${t.full ? '' : `<div class="meta-line"><span class="dot"></span>${esc(t.seats)}</div>`}
+        <div class="book">${cta}</div>
       </div>
     </article>`;
   }).join('');
