@@ -35,6 +35,11 @@
     .seats::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c42b48;margin-right:8px;animation:blink 1.4s steps(1) infinite}
     .next-badge{position:absolute;z-index:3;right:-1px;top:-14px;background:var(--burgundy);color:var(--paper);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:7px 10px}
 
+    .seats.full::before{animation:none;background:var(--muted)}
+    .btn.sold{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:default}
+    .btn.sold:hover{transform:none;box-shadow:none;background:transparent;color:var(--muted);border-color:var(--muted)}
+    .ticket.is-full .pic img{filter:grayscale(.6) saturate(.7)}
+    .ticket.is-full .pic::after{content:"FULLY BOOKED";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:8px 14px;border:2px solid var(--paper);color:var(--paper);background:rgba(91,15,30,.85);font:500 14px/1 var(--mono);letter-spacing:.12em;white-space:nowrap}
     .ticket.feature{background:var(--burgundy);color:#f1e6e0;border-color:var(--burgundy);box-shadow:8px 8px 0 var(--black)}
     .ticket.feature:hover{box-shadow:11px 11px 0 var(--black)}
     .ticket.feature .pic{border-right-color:rgba(241,230,224,.6)}
@@ -99,6 +104,8 @@
    - Leave date empty ("") if the date isn't confirmed yet
    - image: any photo in golden-chai-club/images/
    - feature: true makes the card burgundy and highlighted
+   - full: true marks the table as fully booked (button switches off)
+   - focus: which part of the photo to show, e.g. "center 20%"
    ============================================================ */
 const TABLES = [
   {
@@ -106,7 +113,7 @@ const TABLES = [
     date: "2026-12-01", day: "Tuesday 1 December", time: "11:30 AM",
     blurb: "An end-of-year table to unwrap what this year gave us — and what we're ready to receive next.",
     link: "https://luma.com/vwv3gvn3", button: "Grab a seat",
-    image: "group-zoom.jpg", seats: "limited seats"
+    image: "group-zoom.jpg", seats: "fully booked", full: true
   },
   {
     emoji: "🖋️", title: "Modern Calligraphy",
@@ -127,7 +134,7 @@ const TABLES = [
     date: "", day: "Date announced soon", time: "Time to be confirmed",
     blurb: "An intimate table for founders with Melissa Phair. Just 15 spots — apply to be considered.",
     link: "https://form.jotform.com/263311461264046", button: "Apply for a spot",
-    image: "conversation.jpg", seats: "only 15 spots", feature: true
+    image: "melissa-phair.jpg", alt: "Melissa Phair", focus: "center 20%", seats: "only 15 spots", feature: true
   }
 ];
 
@@ -139,15 +146,15 @@ const TABLES = [
   let firstDated = true;
   list.innerHTML = upcoming.map(t => {
     const next = t.date && firstDated ? (firstDated = false, '<span class="next-badge">next up</span>') : '';
-    return `<article class="ticket reveal${t.feature ? ' feature' : ''}">
+    return `<article class="ticket reveal${t.feature ? ' feature' : ''}${t.full ? ' is-full' : ''}">
       ${next}
-      <div class="pic"><img src="../golden-chai-club/images/${esc(t.image)}" alt="" loading="lazy"><span class="emoji" aria-hidden="true">${t.emoji}</span></div>
+      <div class="pic"><img src="../golden-chai-club/images/${esc(t.image)}" alt="${esc(t.alt || "")}" loading="lazy"${t.focus ? ` style="object-position:${esc(t.focus)}"` : ''}><span class="emoji" aria-hidden="true">${t.emoji}</span></div>
       <div class="body">
         <div class="when"><span>${esc(t.day)}</span><span>${esc(t.time)}</span></div>
         <h2><span class="cap">${esc(t.title[0])}</span>${esc(t.title.slice(1))}</h2>
         <p>${esc(t.blurb)}</p>
-        <div class="row"><span class="seats">${esc(t.seats)}</span>
-          <a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.button)} →</a></div>
+        <div class="row"><span class="seats${t.full ? ' full' : ''}">${esc(t.seats)}</span>
+          ${t.full ? '<span class="btn sold" aria-disabled="true">Fully booked</span>' : `<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.button)} →</a>`}</div>
       </div>
     </article>`;
   }).join('');
