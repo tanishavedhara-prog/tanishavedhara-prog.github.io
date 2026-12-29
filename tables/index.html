@@ -47,7 +47,7 @@
     .book{margin-top:auto;padding-top:10px}
     .book .btn{width:100%;justify-content:center;border-radius:999px;padding:16px 20px;font-size:13px}
     .book .btn:hover{transform:none;box-shadow:none}
-    .book .sold{display:block;text-align:center;padding:15px;border-radius:999px;border:1px dashed #b9ada0;font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .book .sold{display:block;text-align:center;padding:13px 18px;border-radius:999px;border:1px dashed #b9ada0;font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
     .card.full .photo img{filter:grayscale(.55) brightness(.9)}
     .card.full .meta-line .dot{animation:none;background:#b9ada0}
 
@@ -161,6 +161,7 @@
    - full: true marks the table as fully booked (button switches off)
    - link: leave as "" to show "Save the date"; paste the booking link when ready
    - note: optional one-line description
+   - soon: optional wording for the "link coming soon" label
    ============================================================ */
 const TABLES = [
   {
@@ -175,7 +176,8 @@ const TABLES = [
     date: "2027-01-23", day: "Saturday 23 January", time: "Time TBC",
     note: "Fresh air, mountain views & good company",
     link: "", button: "Book on Luma",
-    image: "hike.jpg", alt: "A woman in a cap walking in front of rocky mountains", focus: "center 55%", seats: "venue TBC"
+    image: "hike.jpg", alt: "A woman in a cap walking in front of rocky mountains", focus: "center 55%", seats: "free · members' social · venue TBC",
+    soon: "Free registration link coming soon"
   },
   {
     emoji: "🎨", title: "The Palette Table",
@@ -189,7 +191,8 @@ const TABLES = [
     date: "2027-01-31", day: "Sunday 31 January", time: "Afternoon",
     note: "A designer, her story · 80% of seats reserved for members",
     link: "", button: "Book on Luma",
-    image: "fashion-edit.jpg", alt: "A woman in a black dress against a terracotta wall", focus: "center 30%", seats: "venue TBC"
+    image: "fashion-edit.jpg", alt: "A woman in a black dress against a terracotta wall", focus: "center 30%", seats: "limited spots · venue TBC",
+    soon: "Limited spots · link coming soon"
   }
 ];
 (() => {
@@ -207,7 +210,7 @@ const TABLES = [
     else if (!nextDone && !t.feature) { pill = '<span class="pill next">next up</span>'; nextDone = true; }
     const cta = t.full
       ? '<span class="sold">Fully booked</span>'
-      : soon ? '<span class="sold">Booking link coming soon</span>'
+      : soon ? `<span class="sold">${esc(t.soon || 'Booking link coming soon')}</span>`
       : `<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="${esc(t.button)}: ${esc(t.title)}">${esc(t.button)} →</a>`;
     return `<article class="card reveal${t.feature ? ' feature' : ''}${t.full ? ' full' : ''}">
       <div class="photo">
