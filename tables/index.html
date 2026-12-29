@@ -37,6 +37,8 @@
     .emo{position:absolute;right:16px;top:16px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(245,239,229,.95);font-size:20px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
     .pill{position:absolute;left:16px;bottom:14px;z-index:2;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(18,17,16,.55);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px}
     .pill.next{background:var(--burgundy)}
+    .pill.soon{background:rgba(91,15,30,.85)}
+    .info .note{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
     .info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
     .info h2{margin:0;font:500 clamp(21px,2.2vw,25px)/1.2 var(--sans);color:var(--black);letter-spacing:-.01em}
     .info h2 .cap{font:500 1.25em/1 var(--serif);font-style:italic;color:var(--burgundy)}
@@ -109,8 +111,8 @@
   <section class="intro">
     <div class="wrap">
       <span class="tag">upcoming tables</span>
-      <h1 class="type xl">Grab your seat</h1>
-      <p class="lede">Small tables, big conversations. Seats are limited — tap to book.</p>
+      <h1 class="type xl">Save the date</h1>
+      <p class="lede">Small tables, big conversations. January at the club — booking links coming soon.</p>
       <div class="stack" aria-hidden="true">
         <img src="../golden-chai-club/images/smile.jpg" alt="">
         <img src="../golden-chai-club/images/group-zoom.jpg" alt="">
@@ -157,37 +159,37 @@
    - focus: which part of the photo to show, e.g. "center 20%"
    - feature: true makes a wide burgundy card
    - full: true marks the table as fully booked (button switches off)
+   - link: leave as "" to show "Save the date"; paste the booking link when ready
+   - note: optional one-line description
    ============================================================ */
 const TABLES = [
   {
-    emoji: "🎁", title: "The Unwrapping Table",
-    date: "2026-12-01", day: "Tuesday 1 December", time: "11:30 AM",
-    link: "https://luma.com/vwv3gvn3", button: "Book on Luma",
-    image: "unwrapping-venue.jpg", alt: "A beautifully set dining table under crystal lanterns", focus: "center 70%", seats: "fully booked", full: true
+    emoji: "🌿", title: "The Root Cause",
+    date: "2027-01-13", day: "Wednesday 13 January", time: "Time TBC",
+    note: "Hair clinic · the science & nature of hair health",
+    link: "", button: "Book on Luma",
+    image: "hair.jpg", alt: "Long dark hair flowing mid-motion", focus: "center 30%", seats: "venue TBC"
   },
   {
-    emoji: "🖋️", title: "Modern Calligraphy",
-    date: "2026-12-09", day: "Wednesday 9 December", time: "11:30 AM",
-    link: "https://luma.com/r7ai2r2k", button: "Book on Luma",
-    image: "calligraphy.jpg", alt: "Hands writing modern calligraphy on paper samples", focus: "center 68%", seats: "limited seats"
+    emoji: "⛰️", title: "The Hike",
+    date: "2027-01-23", day: "Saturday 23 January", time: "Time TBC",
+    note: "Fresh air, mountain views & good company",
+    link: "", button: "Book on Luma",
+    image: "hike.jpg", alt: "A woman in a cap walking in front of rocky mountains", focus: "center 55%", seats: "venue TBC"
   },
   {
-    emoji: "☕", title: "Metabolic Social 2.0",
-    date: "2026-12-10", day: "Thursday 10 December", time: "11:00 AM",
-    link: "https://luma.com/058l92d1", button: "Book on Luma",
-    image: "metabolic-venue.jpg", alt: "The Metabolic venue lobby", focus: "38% 52%", seats: "limited seats"
+    emoji: "🎨", title: "The Palette Table",
+    date: "2027-01-26", day: "Tuesday 26 January", time: "Time TBC",
+    note: "A sip & paint for women",
+    link: "", button: "Book on Luma",
+    image: "palette.jpg", alt: "A painted canvas on an easel beside lattes and a paint palette", focus: "center 45%", seats: "venue TBC"
   },
   {
-    emoji: "🌊", title: "The Immersive RESET at the Beach",
-    date: "2026-12-12", day: "Saturday 12 December", time: "8:00 AM",
-    link: "https://luma.com/b1ip5rde", button: "Book on Luma",
-    image: "beach-reset.jpg", alt: "Women meditating with headphones on the beach in Dubai", focus: "center 35%", seats: "limited seats"
-  },
-  {
-    emoji: "✨", title: "The Founders Table with Melissa Phair",
-    date: "2026-12-22", day: "Tuesday 22 December", time: "Afternoon · Venue TBC",
-    link: "https://form.jotform.com/263311461264046", button: "Apply to join",
-    image: "melissa-phair.jpg", alt: "Melissa Phair", focus: "center 20%", seats: "by application only · 15 spots", feature: true
+    emoji: "👗", title: "The Fashion Edit",
+    date: "2027-01-31", day: "Sunday 31 January", time: "Afternoon",
+    note: "A designer, her story · 80% of seats reserved for members",
+    link: "", button: "Book on Luma",
+    image: "fashion-edit.jpg", alt: "A woman in a black dress against a terracotta wall", focus: "center 30%", seats: "venue TBC"
   }
 ];
 (() => {
@@ -199,10 +201,13 @@ const TABLES = [
     const d = t.date ? new Date(t.date + 'T12:00:00') : null;
     const chip = d ? `<div class="datechip"><b>${d.getDate()}</b><span>${d.toLocaleString('en-GB',{month:'short'})} · ${d.toLocaleString('en-GB',{weekday:'short'})}</span></div>` : '';
     let pill = '';
+    const soon = !t.full && !t.link;
     if (t.full) pill = '<span class="pill">fully booked</span>';
+    else if (soon) pill = '<span class="pill soon">save the date</span>';
     else if (!nextDone && !t.feature) { pill = '<span class="pill next">next up</span>'; nextDone = true; }
     const cta = t.full
       ? '<span class="sold">Fully booked</span>'
+      : soon ? '<span class="sold">Booking link coming soon</span>'
       : `<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="${esc(t.button)}: ${esc(t.title)}">${esc(t.button)} →</a>`;
     return `<article class="card reveal${t.feature ? ' feature' : ''}${t.full ? ' full' : ''}">
       <div class="photo">
@@ -212,6 +217,7 @@ const TABLES = [
       <div class="info">
         ${t.feature ? '<span class="kicker">✦ featured table</span>' : ''}
         <h2><span class="cap">${esc(t.title[0])}</span>${esc(t.title.slice(1))}</h2>
+        ${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}
         <div class="meta-line">${esc(t.day)} · ${esc(t.time)}</div>
         ${t.full ? '' : `<div class="meta-line"><span class="dot"></span>${esc(t.seats)}</div>`}
         <div class="book">${cta}</div>
